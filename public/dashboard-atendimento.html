@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Atendimento - FORTIMED</title>
+    <link rel="icon" type="image/png" href="fortimed_logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f6fa;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-left img {
+            height: 45px;
+            width: auto;
+        }
+
+        .header-left h1 {
+            font-size: 24px;
+        }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .user-info {
+            text-align: right;
+            margin-right: 20px;
+        }
+
+        .username {
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .role {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #1e3c72;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c82333;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .btn-warning:hover {
+            background: #e0a800;
+        }
+
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .btn-info:hover {
+            background: #138496;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card h3 {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .stat-card .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: #1e3c72;
+        }
+
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: #1e3c72;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        th {
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .status-agendada {
+            background: #17a2b8;
+            color: white;
+        }
+
+        .status-realizada {
+            background: #28a745;
+            color: white;
+        }
+
+        .status-atrasada {
+            background: #dc3545;
+            color: white;
+        }
+
+        .status-cancelada {
+            background: #6c757d;
+            color: white;
+        }
+
+        .realizada-sim {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .realizada-nao {
+            color: #dc3545;
+            font-weight: 600;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 5px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+            border-radius: 5px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #999;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .header-right {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .controls {
+                flex-direction: column;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+
+            table {
+                font-size: 12px;
+            }
+
+            th, td {
+                padding: 10px 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="header-left">
+            <img src="fortimed_logo.png" alt="Fortimed">
+            <h1>📋 Atendimentos FORTIMED</h1>
+        </div>
+        <div class="header-right">
+            <button class="btn btn-primary" onclick="window.location.href='/'">← Início</button>
+            <div class="user-info">
+                <div class="username" id="userName">Usuário</div>
+                <div class="role" id="userRole">Carregando...</div>
+            </div>
+            <button class="btn btn-danger" onclick="logout()">Sair</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total de Atendimentos</h3>
+                <div class="number" id="totalAtendimentos">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Agendadas</h3>
+                <div class="number" id="agendadas">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Realizadas</h3>
+                <div class="number" id="realizadas">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Atrasadas</h3>
+                <div class="number" id="atrasadas">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Canceladas</h3>
+                <div class="number" id="canceladas">0</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Buscar por cliente, funcionário, atividade..." onkeyup="filterTable()">
+            </div>
+            <button class="btn btn-success" onclick="window.location.href='/atendimento'">
+                ➕ Novo Atendimento
+            </button>
+        </div>
+
+        <div class="table-container">
+            <table id="atendimentosTable">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Cliente</th>
+                        <th>Funcionário</th>
+                        <th>Atividade</th>
+                        <th>Realizada</th>
+                        <th>Status</th>
+                        <th>Departamento</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody id="atendimentosBody">
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <h3>Carregando atendimentos...</h3>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const user = JSON.parse(localStorage.getItem('user') || '{}');
+
+        if (!token) {
+            window.location.href = '/login';
+        }
+
+        // Display user info
+        document.getElementById('userName').textContent = user.nome || 'Usuário';
+        document.getElementById('userRole').textContent = user.role === 'admin' ? 'Administrador' : 'Usuário';
+
+        // Load statistics
+        function loadStats() {
+            fetch('/api/stats-atendimentos', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                document.getElementById('totalAtendimentos').textContent = data.total || 0;
+                document.getElementById('agendadas').textContent = data.agendadas || 0;
+                document.getElementById('realizadas').textContent = data.realizadas || 0;
+                document.getElementById('atrasadas').textContent = data.atrasadas || 0;
+                document.getElementById('canceladas').textContent = data.canceladas || 0;
+            })
+            .catch(err => console.error('Erro ao carregar estatísticas:', err));
+        }
+
+        // Load atendimentos
+        function loadAtendimentos() {
+            fetch('/api/atendimentos', {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                const tbody = document.getElementById('atendimentosBody');
+                
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `
+                        <tr>
+                            <td colspan="8" class="empty-state">
+                                <h3>📭 Nenhum atendimento encontrado</h3>
+                                <p>Clique em "Novo Atendimento" para começar</p>
+                            </td>
+                        </tr>
+                    `;
+                    return;
+                }
+
+                tbody.innerHTML = data.map(atend => `
+                    <tr>
+                        <td>${formatDate(atend.data_atendimento)}</td>
+                        <td><strong>${atend.cliente}</strong></td>
+                        <td>${atend.funcionario}</td>
+                        <td>${atend.atividade || '-'}</td>
+                        <td><span class="realizada-${atend.realizada.toLowerCase()}">${atend.realizada}</span></td>
+                        <td><span class="status-badge status-${atend.status.toLowerCase()}">${atend.status}</span></td>
+                        <td>${atend.departamento || '-'}</td>
+                        <td>
+                            <div class="action-buttons">
+                                <button class="btn btn-info btn-small" onclick="editAtendimento(${atend.id})">✏️ Editar</button>
+                                <button class="btn btn-danger btn-small" onclick="deleteAtendimento(${atend.id})">🗑️</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+            })
+            .catch(err => {
+                console.error('Erro ao carregar atendimentos:', err);
+                document.getElementById('atendimentosBody').innerHTML = `
+                    <tr>
+                        <td colspan="8" class="empty-state">
+                            <h3>❌ Erro ao carregar atendimentos</h3>
+                            <p>Tente recarregar a página</p>
+                        </td>
+                    </tr>
+                `;
+            });
+        }
+
+        function formatDate(dateStr) {
+            if (!dateStr) return '-';
+            const date = new Date(dateStr);
+            return date.toLocaleDateString('pt-BR');
+        }
+
+        function editAtendimento(id) {
+            window.location.href = `/atendimento?id=${id}`;
+        }
+
+        function deleteAtendimento(id) {
+            if (!confirm('Deseja realmente deletar este atendimento?')) {
+                return;
+            }
+
+            fetch(`/api/atendimentos/${id}`, {
+                method: 'DELETE',
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Atendimento deletado com sucesso!');
+                    loadStats();
+                    loadAtendimentos();
+                } else {
+                    alert('Erro ao deletar atendimento: ' + (data.error || 'Erro desconhecido'));
+                }
+            })
+            .catch(err => {
+                console.error('Erro ao deletar:', err);
+                alert('Erro ao deletar atendimento');
+            });
+        }
+
+        function filterTable() {
+            const input = document.getElementById('searchInput').value.toLowerCase();
+            const table = document.getElementById('atendimentosTable');
+            const rows = table.getElementsByTagName('tr');
+
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const text = row.textContent.toLowerCase();
+                
+                if (text.includes(input)) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            }
+        }
+
+        function logout() {
+            if (confirm('Deseja realmente sair?')) {
+                fetch('/api/logout', {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+                localStorage.removeItem('token');
+                localStorage.removeItem('user');
+                window.location.href = '/login';
+            }
+        }
+
+        // Load data on page load
+        loadStats();
+        loadAtendimentos();
+
+        // Refresh every 30 seconds
+        setInterval(() => {
+            loadStats();
+            loadAtendimentos();
+        }, 30000);
+    </script>
+</body>
+</html>

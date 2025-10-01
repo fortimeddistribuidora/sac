@@ -1,0 +1,16 @@
+.
+./.gitignore
+./DICAS-E-BOAS-PRATICAS.md
+./DOCUMENTACAO-VISUAL.md
+./ESTRUTURA-DO-PROJETO.txt
+./INICIO-RAPIDO.md
+./README.md
+./RESUMO-EXECUTIVO.md
+./config
+./package.json
+./public
+./public/dashboard.html
+./public/login.html
+./public/pedido.html
+./server.js
+./{public,config}

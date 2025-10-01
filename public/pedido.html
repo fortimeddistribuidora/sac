@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedido SAC - FORTIMED</title>
+    <link rel="icon" type="image/png" href="fortimed_logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            padding: 20px 30px;
+            border-radius: 12px 12px 0 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #1e3c72;
+            font-size: 24px;
+        }
+
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 0 0 12px 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-title {
+            text-align: center;
+            color: #1e3c72;
+            font-size: 28px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .search-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+
+        .search-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .search-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .search-group input {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #2a5298;
+            box-shadow: 0 0 0 3px rgba(42, 82, 152, 0.1);
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 6px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(42, 82, 152, 0.4);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .form-container {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .search-group {
+                flex-direction: column;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .form-actions .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div style="display: flex; align-items: center; gap: 15px;">
+                <img src="fortimed_logo.png" alt="Fortimed" style="height: 40px;">
+                <h1>SAC FORTIMED</h1>
+            </div>
+            <button class="btn btn-secondary" onclick="window.location.href='/dashboard'">
+                ← Voltar ao Dashboard
+            </button>
+        </div>
+
+        <div class="form-container">
+            <h2 class="form-title">SAC - FORTIMED</h2>
+
+            <div id="alertBox"></div>
+
+            <div class="search-section">
+                <h3>Buscar Nº Pedido:</h3>
+                <p style="font-size: 12px; color: #666; margin-bottom: 10px;">
+                    Digite o Nº Pedido para buscar e editar registros existentes.
+                </p>
+                <div class="search-group">
+                    <input 
+                        type="text" 
+                        id="searchPedido" 
+                        placeholder="Digite o número do pedido"
+                    >
+                    <button class="btn btn-primary" onclick="buscarPedido()">
+                        🔍 Buscar
+                    </button>
+                </div>
+            </div>
+
+            <form id="pedidoForm">
+                <div class="form-group">
+                    <label for="numero_pedido">Nº Pedido: *</label>
+                    <input 
+                        type="text" 
+                        id="numero_pedido" 
+                        name="numero_pedido" 
+                        required
+                        placeholder="Digite o número do pedido"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="transportadora">Transportadora:</label>
+                    <input 
+                        type="text" 
+                        id="transportadora" 
+                        name="transportadora"
+                        placeholder="Nome da transportadora"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="nome_cliente">Nome do Cliente: *</label>
+                    <input 
+                        type="text" 
+                        id="nome_cliente" 
+                        name="nome_cliente" 
+                        required
+                        placeholder="Nome completo do cliente"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="ocorrencia">Ocorrência:</label>
+                    <textarea 
+                        id="ocorrencia" 
+                        name="ocorrencia"
+                        placeholder="Descreva a ocorrência detalhadamente..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status: *</label>
+                    <select id="status" name="status" required>
+                        <option value="">Selecione...</option>
+                        <option value="Aberto">Aberto</option>
+                        <option value="Em Andamento">Em Andamento</option>
+                        <option value="Fechado">Fechado</option>
+                    </select>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="data_abertura">Data Abertura: *</label>
+                        <input 
+                            type="date" 
+                            id="data_abertura" 
+                            name="data_abertura" 
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="data_finalizacao">Data Finalização:</label>
+                        <input 
+                            type="date" 
+                            id="data_finalizacao" 
+                            name="data_finalizacao"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="situacao">Situação:</label>
+                    <textarea 
+                        id="situacao" 
+                        name="situacao"
+                        placeholder="Situação atual do pedido..."
+                    ></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="responsavel_falha">Responsável pela Falha:</label>
+                    <input 
+                        type="text" 
+                        id="responsavel_falha" 
+                        name="responsavel_falha"
+                        placeholder="Quem ou o que causou a falha"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="responsavel_resolucao">Responsável pela Resolução:</label>
+                    <input 
+                        type="text" 
+                        id="responsavel_resolucao" 
+                        name="responsavel_resolucao"
+                        placeholder="Responsável por resolver o problema"
+                    >
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-success" id="btnSalvar">
+                        💾 Salvar Pedido
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="limparFormulario()">
+                        🗑️ Limpar Formulário
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="window.location.href='/dashboard'">
+                        ❌ Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const token = localStorage.getItem('token');
+        const urlParams = new URLSearchParams(window.location.search);
+        const editId = urlParams.get('id');
+        let isEditMode = false;
+
+        if (!token) {
+            window.location.href = '/';
+        }
+
+        // Set today's date as default
+        document.getElementById('data_abertura').valueAsDate = new Date();
+
+        function showAlert(message, type = 'success') {
+            const alertBox = document.getElementById('alertBox');
+            alertBox.innerHTML = `<div class="alert alert-${type}">${message}</div>`;
+            setTimeout(() => {
+                alertBox.innerHTML = '';
+            }, 5000);
+            window.scrollTo(0, 0);
+        }
+
+        async function buscarPedido() {
+            const numeroPedido = document.getElementById('searchPedido').value.trim();
+            
+            if (!numeroPedido) {
+                showAlert('Digite um número de pedido para buscar.', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/pedidos/${numeroPedido}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                if (response.ok) {
+                    const pedido = await response.json();
+                    preencherFormulario(pedido);
+                    isEditMode = true;
+                    document.getElementById('btnSalvar').textContent = '💾 Atualizar Pedido';
+                    showAlert('Pedido encontrado! Você pode editar os campos.', 'success');
+                } else {
+                    showAlert('Pedido não encontrado.', 'error');
+                }
+            } catch (error) {
+                showAlert('Erro ao buscar pedido.', 'error');
+            }
+        }
+
+        function preencherFormulario(pedido) {
+            document.getElementById('numero_pedido').value = pedido.numero_pedido;
+            document.getElementById('transportadora').value = pedido.transportadora || '';
+            document.getElementById('nome_cliente').value = pedido.nome_cliente;
+            document.getElementById('ocorrencia').value = pedido.ocorrencia || '';
+            document.getElementById('status').value = pedido.status;
+            document.getElementById('data_abertura').value = pedido.data_abertura;
+            document.getElementById('data_finalizacao').value = pedido.data_finalizacao || '';
+            document.getElementById('situacao').value = pedido.situacao || '';
+            document.getElementById('responsavel_falha').value = pedido.responsavel_falha || '';
+            document.getElementById('responsavel_resolucao').value = pedido.responsavel_resolucao || '';
+        }
+
+        function limparFormulario() {
+            if (confirm('Deseja limpar todos os campos do formulário?')) {
+                document.getElementById('pedidoForm').reset();
+                document.getElementById('searchPedido').value = '';
+                document.getElementById('data_abertura').valueAsDate = new Date();
+                isEditMode = false;
+                document.getElementById('btnSalvar').textContent = '💾 Salvar Pedido';
+            }
+        }
+
+        document.getElementById('pedidoForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const formData = {
+                numero_pedido: document.getElementById('numero_pedido').value,
+                transportadora: document.getElementById('transportadora').value,
+                nome_cliente: document.getElementById('nome_cliente').value,
+                ocorrencia: document.getElementById('ocorrencia').value,
+                status: document.getElementById('status').value,
+                data_abertura: document.getElementById('data_abertura').value,
+                data_finalizacao: document.getElementById('data_finalizacao').value,
+                situacao: document.getElementById('situacao').value,
+                responsavel_falha: document.getElementById('responsavel_falha').value,
+                responsavel_resolucao: document.getElementById('responsavel_resolucao').value
+            };
+
+            const btnSalvar = document.getElementById('btnSalvar');
+            btnSalvar.disabled = true;
+            btnSalvar.textContent = 'Salvando...';
+
+            try {
+                let response;
+                
+                if (isEditMode) {
+                    // Update existing pedido
+                    const pedidoResponse = await fetch(`/api/pedidos/${formData.numero_pedido}`, {
+                        headers: {
+                            'Authorization': `Bearer ${token}`
+                        }
+                    });
+                    const existingPedido = await pedidoResponse.json();
+                    
+                    response = await fetch(`/api/pedidos/${existingPedido.id}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                } else {
+                    // Create new pedido
+                    response = await fetch('/api/pedidos', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${token}`
+                        },
+                        body: JSON.stringify(formData)
+                    });
+                }
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    showAlert(
+                        isEditMode 
+                            ? 'Pedido atualizado com sucesso!' 
+                            : 'Pedido criado com sucesso!', 
+                        'success'
+                    );
+                    
+                    setTimeout(() => {
+                        window.location.href = '/dashboard';
+                    }, 1500);
+                } else {
+                    showAlert(data.error || 'Erro ao salvar pedido.', 'error');
+                    btnSalvar.disabled = false;
+                    btnSalvar.textContent = isEditMode ? '💾 Atualizar Pedido' : '💾 Salvar Pedido';
+                }
+            } catch (error) {
+                showAlert('Erro ao conectar com o servidor.', 'error');
+                btnSalvar.disabled = false;
+                btnSalvar.textContent = isEditMode ? '💾 Atualizar Pedido' : '💾 Salvar Pedido';
+            }
+        });
+
+        // Load pedido if editing
+        if (editId) {
+            fetch(`/api/pedidos`, {
+                headers: {
+                    'Authorization': `Bearer ${token}`
+                }
+            })
+            .then(res => res.json())
+            .then(pedidos => {
+                const pedido = pedidos.find(p => p.id == editId);
+                if (pedido) {
+                    preencherFormulario(pedido);
+                    isEditMode = true;
+                    document.getElementById('btnSalvar').textContent = '💾 Atualizar Pedido';
+                }
+            });
+        }
+    </script>
+</body>
+</html>
